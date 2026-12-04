@@ -1,4 +1,5 @@
-
+from src.ecg_signals import load_ecg_segment
+from src.visualization import plot_ecg
 import streamlit as st
 from src.ecg_library import (
     load_ecg_library,
@@ -35,6 +36,43 @@ with st.sidebar:
 ecg = library[selected_key]
 
 st.title(ecg["name"])
+st.subheader("Real ECG Recording")
+
+st.caption(
+    "Demonstration: MIT-BIH record 100. "
+    "This recording has not yet been mapped "
+    "to the selected rhythm category."
+)
+
+try:
+    time, signal, fs, lead = load_ecg_segment(
+        record_name="100",
+        start_time=0,
+        duration=10
+    )
+
+    fig = plot_ecg(time, signal, lead)
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric("Sampling Frequency", f"{fs:g} Hz")
+
+    with col2:
+        st.metric("Duration", "10 seconds")
+
+    with col3:
+        st.metric("ECG Lead", lead)
+
+except Exception as error:
+    st.error("Unable to load ECG recording.")
+    st.exception(error)
+
 
 # Classification
 if ecg["classification"] == "Normal rhythm":
