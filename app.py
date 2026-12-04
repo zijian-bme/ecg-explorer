@@ -11,54 +11,75 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("ECG Explorer")
-st.write(
-    "Explore different ECG rhythms and learn "
-    "their distinguishing characteristics."
-)
-
+# Load ECG information
 library = load_ecg_library()
 ecg_names = get_ecg_names(library)
 
-selected_key = st.selectbox(
-    "Select an ECG rhythm:",
-    options=list(ecg_names.keys()),
-    format_func=lambda key: ecg_names[key]
-)
+# Sidebar navigation
+with st.sidebar:
+    st.title("ECG Explorer")
+    st.divider()
 
-selected_ecg = library[selected_key]
+    st.subheader("ECG Library")
 
-st.header(selected_ecg["name"])
+    selected_key = st.radio(
+        "Select an ECG rhythm:",
+        options=list(ecg_names.keys()),
+        format_func=lambda key: ecg_names[key]
+    )
 
-st.subheader("Classification")
-st.write(selected_ecg["classification"])
+    st.divider()
+    st.caption("Educational ECG learning platform")
 
-st.subheader("ECG Characteristics")
+# Selected ECG
+ecg = library[selected_key]
 
-st.table({
-    "Characteristic": [
-        "Heart Rate",
-        "Rhythm",
-        "P Wave",
-        "QRS Complex",
-        "R-R Interval"
-    ],
-    "Description": [
-        selected_ecg["heart_rate"],
-        selected_ecg["rhythm"],
-        selected_ecg["p_wave"],
-        selected_ecg["qrs_complex"],
-        selected_ecg["rr_interval"]
-    ]
-})
+st.title(ecg["name"])
 
-st.subheader("Physiological Explanation")
-st.write(selected_ecg["description"])
+# Classification
+if ecg["classification"] == "Normal rhythm":
+    st.success(ecg["classification"])
+elif ecg["classification"] == "Potentially life-threatening arrhythmia":
+    st.error(ecg["classification"])
+else:
+    st.warning(ecg["classification"])
 
-st.subheader("Clinical Significance")
-st.write(selected_ecg["clinical_significance"])
+# Overview metrics
+col1, col2 = st.columns(2)
+
+with col1:
+    st.metric("Heart Rate", ecg["heart_rate"])
+
+with col2:
+    st.metric("Rhythm", ecg["rhythm"])
+
+st.divider()
+
+# Main content columns
+left_col, right_col = st.columns([1, 1])
+
+with left_col:
+    st.subheader("ECG Characteristics")
+
+    st.write("**P Wave**")
+    st.write(ecg["p_wave"])
+
+    st.write("**QRS Complex**")
+    st.write(ecg["qrs_complex"])
+
+    st.write("**R-R Interval**")
+    st.write(ecg["rr_interval"])
+
+with right_col:
+    st.subheader("Physiological Explanation")
+    st.write(ecg["description"])
+
+    st.subheader("Clinical Significance")
+    st.write(ecg["clinical_significance"])
+
+st.divider()
 
 st.caption(
-    "Educational content only. "
-    "Not intended for clinical diagnosis."
+    "ECG Explorer is an educational application. "
+    "It is not intended for clinical diagnosis."
 )
