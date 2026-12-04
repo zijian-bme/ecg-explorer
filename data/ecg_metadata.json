@@ -1,0 +1,58 @@
+
+{
+  "normal_sinus_rhythm": {
+    "name": "Normal Sinus Rhythm",
+    "classification": "Normal rhythm",
+    "heart_rate": "60-100 bpm",
+    "rhythm": "Regular",
+    "p_wave": "Present before each QRS complex",
+    "qrs_complex": "Typically less than 120 ms",
+    "rr_interval": "Regular",
+    "description": "A rhythm originating from the sinoatrial node, with normal sequential atrial and ventricular activation.",
+    "clinical_significance": "Represents normal sinus electrical activation in a typical resting adult."
+  },
+  "sinus_bradycardia": {
+    "name": "Sinus Bradycardia",
+    "classification": "Slow sinus rhythm",
+    "heart_rate": "Below 60 bpm",
+    "rhythm": "Regular",
+    "p_wave": "Present before each QRS complex",
+    "qrs_complex": "Typically less than 120 ms",
+    "rr_interval": "Longer than normal resting sinus rhythm",
+    "description": "A sinus rhythm with a heart rate below 60 beats per minute in adults.",
+    "clinical_significance": "May be physiological during sleep or in trained athletes, but can also be associated with medical conditions."
+  },
+  "sinus_tachycardia": {
+    "name": "Sinus Tachycardia",
+    "classification": "Fast sinus rhythm",
+    "heart_rate": "Above 100 bpm",
+    "rhythm": "Regular",
+    "p_wave": "Present before each QRS complex",
+    "qrs_complex": "Typically less than 120 ms",
+    "rr_interval": "Shortened",
+    "description": "A sinus rhythm with a heart rate above 100 beats per minute in adults.",
+    "clinical_significance": "May occur during exercise, stress, fever, dehydration, or other physiological and pathological states."
+  },
+  "atrial_fibrillation": {
+    "name": "Atrial Fibrillation",
+    "classification": "Abnormal rhythm",
+    "heart_rate": "Variable",
+    "rhythm": "Irregularly irregular",
+    "p_wave": "No consistent discrete P waves",
+    "qrs_complex": "Usually narrow unless conduction is abnormal",
+    "rr_interval": "Irregularly irregular",
+    "description": "Disorganized atrial electrical activity produces irregular ventricular activation.",
+    "clinical_significance": "Associated with an increased risk of thromboembolic stroke and may require clinical assessment."
+  },
+  "ventricular_tachycardia": {
+    "name": "Ventricular Tachycardia",
+    "classification": "Potentially life-threatening arrhythmia",
+    "heart_rate": "Typically above 100 bpm",
+    "rhythm": "Usually regular in monomorphic VT",
+    "p_wave": "May be absent, dissociated, or difficult to identify",
+    "qrs_complex": "Typically wide, at least 120 ms",
+    "rr_interval": "Often regular in monomorphic VT",
+    "description": "A rapid rhythm originating from the ventricles rather than the normal sinus conduction pathway.",
+    "clinical_significance": "Can compromise cardiac output and requires urgent medical evaluation."
+  }
+}

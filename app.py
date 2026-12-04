@@ -1,6 +1,9 @@
+
 import streamlit as st
-import numpy as np
-import plotly.graph_objects as go
+from src.ecg_library import (
+    load_ecg_library,
+    get_ecg_names
+)
 
 st.set_page_config(
     page_title="ECG Explorer",
@@ -9,59 +12,53 @@ st.set_page_config(
 )
 
 st.title("ECG Explorer")
-st.write("An interactive platform for learning ECG patterns.")
-
-# Educational demonstration data
-fs = 250
-t = np.arange(0, 5, 1 / fs)
-
-def gaussian(x, center, width, amplitude):
-    return amplitude * np.exp(
-        -0.5 * ((x - center) / width) ** 2
-    )
-
-def generate_demo_ecg(t):
-    signal = np.zeros_like(t)
-
-    for beat in np.arange(0.5, 5, 1.0):
-        signal += gaussian(t, beat - 0.20, 0.04, 0.12)
-        signal += gaussian(t, beat - 0.025, 0.01, -0.15)
-        signal += gaussian(t, beat, 0.012, 1.0)
-        signal += gaussian(t, beat + 0.03, 0.012, -0.25)
-        signal += gaussian(t, beat + 0.25, 0.08, 0.30)
-
-    return signal
-
-ecg = generate_demo_ecg(t)
-
-fig = go.Figure()
-
-fig.add_trace(go.Scatter(
-    x=t,
-    y=ecg,
-    mode="lines",
-    name="Illustrative ECG"
-))
-
-fig.update_layout(
-    title="Normal Sinus Rhythm — Schematic Example",
-    xaxis_title="Time (s)",
-    yaxis_title="Relative amplitude (a.u.)",
-    template="plotly_white"
+st.write(
+    "Explore different ECG rhythms and learn "
+    "their distinguishing characteristics."
 )
 
-st.plotly_chart(fig, use_container_width=True)
+library = load_ecg_library()
+ecg_names = get_ecg_names(library)
+
+selected_key = st.selectbox(
+    "Select an ECG rhythm:",
+    options=list(ecg_names.keys()),
+    format_func=lambda key: ecg_names[key]
+)
+
+selected_ecg = library[selected_key]
+
+st.header(selected_ecg["name"])
+
+st.subheader("Classification")
+st.write(selected_ecg["classification"])
 
 st.subheader("ECG Characteristics")
 
-st.write("""
-- P wave: Represents atrial depolarization.
-- QRS complex: Represents ventricular depolarization.
-- T wave: Represents ventricular repolarization.
-- R–R interval: Time between consecutive R peaks.
-""")
+st.table({
+    "Characteristic": [
+        "Heart Rate",
+        "Rhythm",
+        "P Wave",
+        "QRS Complex",
+        "R-R Interval"
+    ],
+    "Description": [
+        selected_ecg["heart_rate"],
+        selected_ecg["rhythm"],
+        selected_ecg["p_wave"],
+        selected_ecg["qrs_complex"],
+        selected_ecg["rr_interval"]
+    ]
+})
 
-st.info(
-    "This is a synthetic educational waveform, "
-    "not a real patient ECG or diagnostic output."
+st.subheader("Physiological Explanation")
+st.write(selected_ecg["description"])
+
+st.subheader("Clinical Significance")
+st.write(selected_ecg["clinical_significance"])
+
+st.caption(
+    "Educational content only. "
+    "Not intended for clinical diagnosis."
 )
